@@ -33,16 +33,18 @@ User Topic
    │
    ▼
 4. ⚖️ Critic Chain   ──► Audits the draft and outputs a structured score & critique
+```
 
 
+## Project Structure
 
-## 📂 Project Structure
-
+```text
 multi-agent-research-studio/
-├── agents.py          # Agent builders, LLM configs, fallback chains, and prompt templates
-├── pipeline.py        # CLI runner for executing the 4-step pipeline in the terminal
-├── tools.py           # Custom Tavily web_search and URL scraping tools
-├── app.py             # Streamlit web interface with live status tracking & report tabs
-├── requirements.txt   # Python dependencies
-└── .gitignore         # Excludes .env, .venv, and __pycache__
-
+├── .gitignore
+├── README.md
+├── agents.py
+├── app.py
+├── pipeline.py
+├── requirements.txt
+└── tools.py
+```
