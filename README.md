@@ -1,6 +1,3 @@
-# multi-agent-research-studio
-Autonomous 4-stage Multi-Agent Research pipeline built with LangChain, LangGraph, Gemini, Tavily Search, and Streamlit. Orchestrates specialized Search, Reader, Writer, and Critic agents to gather live web sources, extract deep content, draft structured reports, and score output quality.
-
 # 🔬 Multi-Agent Research Studio (MAR)
 
 An autonomous 4-stage Multi-Agent Research application built with **LangChain**, **LangGraph**, **Google Gemini**, **Tavily Search**, and **Streamlit**. Given any research topic, specialized AI agents search live web sources, extract full-page content, synthesize a structured Markdown report, and evaluate the final draft with an objective quality scorecard.
