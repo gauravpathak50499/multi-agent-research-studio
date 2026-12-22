@@ -1,5 +1,6 @@
 """TraceMind backend. Run: uvicorn server:app --port 8000"""
 import json
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -7,10 +8,12 @@ load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from agents import build_reader_agent, build_search_agent, critic_chain, writer_chain
+
+BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -33,6 +36,11 @@ def tool_output(result) -> str:
 
 def ev(**data) -> str:
     return f"data: {json.dumps(data)}\n\n"
+
+
+@app.get("/")
+def serve_home():
+    return FileResponse(BASE_DIR / "index.html")
 
 
 @app.get("/api/health")
